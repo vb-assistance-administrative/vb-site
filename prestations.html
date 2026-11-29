@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prestations - VB Assistance administrative</title>
-    <link rel="stylesheet" href="css/style.css">
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prestations - VB Assistance administrative</title>
+<link href="css/style.css" rel="stylesheet"/>
+<style>
         /* Présentation sobre : règles limitées à cette page. */
         body:has(.page-prestations) {
             margin: 0;
@@ -161,7 +162,21 @@
         @media (prefers-reduced-motion: reduce) {
             body:has(.page-prestations) .cadre-prestation { animation: none; opacity: 1; }
         }
-    </style>
+    
+body:has(.page-prestations) .page-prestations { box-sizing:border-box; }
+body:has(.page-prestations) .cadre-prestation { box-sizing:border-box; animation:none !important; opacity:1 !important; }
+body:has(.page-prestations) .cadre-prestation h2 { min-height:0; margin-bottom:12px; }
+body:has(.page-prestations) .pack-accroche { font:italic 15px/1.4 Georgia,serif; text-align:center; color:#222; margin:0 0 26px; min-height:42px; }
+body:has(.page-prestations) .cadre-prestation ul { margin:0; padding-left:18px; }
+body:has(.page-prestations) .cadre-prestation li { color:#222 !important; opacity:1 !important; visibility:visible !important; animation:none !important; }
+body:has(.page-prestations) .pack-suite[hidden] { display:none !important; }
+body:has(.page-prestations) .pack-suite:not([hidden]) { display:block !important; }
+body:has(.page-prestations) .bouton-details { margin-top:auto; }
+body:has(.page-prestations) .pack-3 { border:2px solid #9b783d; }
+body:has(.page-prestations) .pack-fin { text-align:center; margin:28px 0 0; color:#222; font:600 15px/1.7 Arial,sans-serif; }
+body:has(.page-prestations) .pack-fin em { color:#9b783d; font:italic 16px Georgia,serif; }
+body:has(.page-prestations) .grille-prestations { row-gap: 20px; }
+</style>
 </head>
 <body>
 <header>
@@ -173,148 +188,45 @@
 <a href="pourquoi.html">Pourquoi ?</a>
 <a href="prestations.html">Prestations</a>
 <a href="abonnements.html">Abonnements</a>
+<a href="reservation.html">Mes disponibilités</a>
 <a href="zone-intervention.html">Zone d'intervention</a>
 <a href="contact.html">Contact</a>
 </nav>
 </header>
-<main class="page-prestations">
-    <p class="intro-prestations">Voici un aperçu de ce que je peux faire pour vous. Nous pourrons ensuite échanger ensemble sur vos besoins spécifiques et définir les missions qui vous seront les plus utiles.</p>
-    <div class="tour-prestations">
-        <section class="grille-prestations">
-            <article class="cadre-prestation gestion">
-                <h2>Gestion administrative et RH</h2>
-                <ul class="prestations-apercu">
-                    <li>Création, structuration et mise à jour des dossiers administratifs.</li>
-                    <li>Gestion et mise à jour des dossiers administratifs du personnel.</li>
-                    <li>Gestion des candidatures, tri des CV et présélection des profils.</li>
-                    <li>Organisation et conduite d&#x27;entretiens de recrutement pour des postes opérationnels et administratifs.</li>
-                </ul>
-                <button type="button" class="bouton-details" data-details="details-gestion" aria-haspopup="dialog">Voir toutes les prestations</button>
-                <template id="details-gestion">
-                    <h2 id="titre-dialogue">Gestion administrative et RH</h2>
-                    <ul>
-                <li>Organisation, classement, numérisation et archivage des documents administratifs, papier et numériques.</li>
-                <li>Création, structuration et mise à jour des dossiers administratifs.</li>
-                <li>Gestion des courriers et e-mails professionnels : traitement, préparation des réponses et suivi.</li>
-                <li>Rédaction, mise en forme, relecture et correction de documents professionnels.</li>
-                <li>Saisie, contrôle et actualisation des données et tableaux de suivi sur Excel.</li>
-                <li>Suivi des échéances administratives, des rappels et des dossiers en cours.</li>
-                <li>Gestion et mise à jour des dossiers administratifs du personnel.</li>
-                <li>Suivi administratif des absences, congés et visites médicales.</li>
-                <li>Collecte et transmission des éléments variables de paie au service compétent.</li>
-                <li>Gestion des candidatures, tri des CV et présélection des profils.</li>
-                <li>Organisation et conduite d&#x27;entretiens de recrutement pour des postes opérationnels et administratifs.</li>
-                <li>Préparation et suivi administratif des documents liés au personnel et au recrutement.</li>
-                    </ul>
-                </template>
-            </article>
-            <article class="cadre-prestation facturation">
-                <h2>Devis et factures</h2>
-                <ul class="prestations-apercu">
-                    <li>Préparation, mise en forme et envoi des devis à partir des informations transmises.</li>
-                    <li>Préparation, établissement et envoi des factures à partir des éléments validés.</li>
-                    <li>Suivi des factures émises, des échéances et des règlements communiqués.</li>
-                    <li>Collecte, classement et transmission des pièces justificatives au comptable.</li>
-                </ul>
-                <button type="button" class="bouton-details" data-details="details-facturation" aria-haspopup="dialog">Voir toutes les prestations</button>
-                <template id="details-facturation">
-                    <h2 id="titre-dialogue">Devis et factures</h2>
-                    <ul>
-                <li>Préparation, mise en forme et envoi des devis à partir des informations transmises.</li>
-                <li>Suivi des devis en attente, relances clients selon vos consignes et enregistrement des devis acceptés.</li>
-                <li>Préparation, établissement et envoi des factures à partir des éléments validés.</li>
-                <li>Suivi des factures émises, des échéances et des règlements communiqués.</li>
-                <li>Relances amiables des factures impayées selon vos instructions.</li>
-                <li>Gestion administrative des factures fournisseurs et suivi des échéances de règlement.</li>
-                <li>Collecte, classement et transmission des pièces justificatives au comptable.</li>
-                    </ul>
-                </template>
-            </article>
-            <article class="cadre-prestation relation">
-                <h2>Relation clients et fournisseurs</h2>
-                <ul class="prestations-apercu">
-                    <li>Réception, traitement et suivi administratif des demandes et réclamations clients.</li>
-                    <li>Demandes de devis fournisseurs, comparaison administrative des propositions et préparation des bons de commande après validation.</li>
-                    <li>Enregistrement et suivi des commandes de fournitures et de matériaux.</li>
-                    <li>Création de tableaux de suivi des commandes, livraisons et retards.</li>
-                </ul>
-                <button type="button" class="bouton-details" data-details="details-relation" aria-haspopup="dialog">Voir toutes les prestations</button>
-                <template id="details-relation">
-                    <h2 id="titre-dialogue">Relation clients et fournisseurs</h2>
-                    <ul>
-                <li>Gestion et mise à jour des fichiers clients et fournisseurs.</li>
-                <li>Réception, traitement et suivi administratif des demandes et réclamations clients.</li>
-                <li>Suivi administratif des prestations réalisées et transmission des informations aux interlocuteurs concernés.</li>
-                <li>Demandes de devis fournisseurs, comparaison administrative des propositions et préparation des bons de commande après validation.</li>
-                <li>Enregistrement et suivi des commandes de fournitures et de matériaux.</li>
-                <li>Vérification administrative des bons de livraison et suivi des livraisons.</li>
-                <li>Relances fournisseurs en cas de retard ou d&#x27;anomalie.</li>
-                <li>Création de tableaux de suivi des commandes, livraisons et retards.</li>
-                    </ul>
-                </template>
-            </article>
-            <article class="cadre-prestation planification">
-                <h2>Planification et organisation</h2>
-                <ul class="prestations-apercu">
-                    <li>Élaboration et mise à jour des plannings d&#x27;intervention, de chantier et des équipes.</li>
-                    <li>Ajustement des plannings selon les absences, retards, disponibilités et imprévus.</li>
-                    <li>Organisation et planification des formations obligatoires du personnel selon les disponibilités et les besoins opérationnels.</li>
-                    <li>Suivi des dates de validité et anticipation des renouvellements de formations à partir des informations communiquées.</li>
-                </ul>
-                <button type="button" class="bouton-details" data-details="details-planification" aria-haspopup="dialog">Voir toutes les prestations</button>
-                <template id="details-planification">
-                    <h2 id="titre-dialogue">Planification et organisation</h2>
-                    <ul>
-                <li>Élaboration et mise à jour des plannings d&#x27;intervention, de chantier et des équipes.</li>
-                <li>Ajustement des plannings selon les absences, retards, disponibilités et imprévus.</li>
-                <li>Gestion des agendas professionnels et organisation des priorités.</li>
-                <li>Planification et confirmation des rendez-vous clients et des visites techniques.</li>
-                <li>Organisation administrative des réunions et déplacements professionnels.</li>
-                <li>Coordination des informations entre clients, artisans, équipes et fournisseurs.</li>
-                <li>Création, saisie et contrôle des relevés d&#x27;heures sur Excel.</li>
-                <li>Suivi administratif des effectifs et des besoins en ressources à partir des informations transmises.</li>
-                <li>Organisation et planification des formations obligatoires du personnel selon les disponibilités et les besoins opérationnels.</li>
-                <li>Suivi des dates de validité et anticipation des renouvellements de formations à partir des informations communiquées.</li>
-                    </ul>
-                </template>
-            </article>
-        </section>
-    </div>
-</main>
+<main class="page-prestations"><p class="intro-prestations">À chaque activité, ses besoins. Découvrez les accompagnements proposés par VB, avec ou sans abonnement, et construisons ensemble une solution adaptée à votre organisation.</p><section class="grille-prestations">
+<article class="cadre-prestation pack-0"><h2>VB – Pack Artisan</h2><p class="pack-accroche">Consacrez-vous pleinement à votre métier.</p><ul class="prestations-apercu"><li>Préparation et envoi des devis et factures.</li><li>Suivi des échéances et des règlements.</li><li>Gestion administrative des commandes et fournisseurs.</li><li>Planification des interventions et des chantiers.</li></ul><ul class="pack-suite" hidden="" id="suite-0"><li>Collecte et transmission des justificatifs au comptable.</li><li>Suivi des demandes et réclamations clients.</li><li>Suivi des commandes de fournitures et matériaux.</li></ul><button aria-controls="suite-0" aria-expanded="false" class="bouton-details" type="button">Découvrir les prestations</button></article>
+<article class="cadre-prestation pack-4"><h2>VB – Pack Indépendant &amp; Freelance</h2><p class="pack-accroche">Concentrez-vous sur vos missions et vos clients.</p><ul class="prestations-apercu"><li>Préparation et envoi des devis et factures.</li><li>Suivi des échéances et des règlements.</li><li>Gestion et mise à jour des dossiers clients.</li><li>Gestion des agendas et des rendez-vous.</li></ul><ul class="pack-suite" hidden id="suite-4"><li>Suivi des courriers et des e-mails professionnels.</li><li>Création de tableaux de suivi d’activité.</li><li>Classement et transmission des justificatifs au comptable.</li></ul><button aria-controls="suite-4" aria-expanded="false" class="bouton-details" type="button">Découvrir les prestations</button></article>
+<article class="cadre-prestation pack-5"><h2>VB – Pack Commerçant</h2><p class="pack-accroche">Gardez du temps pour vos clients et votre commerce.</p><ul class="prestations-apercu"><li>Gestion administrative des commandes fournisseurs.</li><li>Suivi des livraisons et des retards.</li><li>Suivi administratif des stocks et des approvisionnements.</li><li>Demande de devis fournisseurs et comparaison des offres.</li></ul><ul class="pack-suite" hidden id="suite-5"><li>Suivi des factures et des échéances de règlement.</li><li>Suivi des demandes et réclamations clients.</li><li>Classement et transmission des justificatifs au comptable.</li><li>Gestion administrative des plannings du personnel.</li></ul><button aria-controls="suite-5" aria-expanded="false" class="bouton-details" type="button">Découvrir les prestations</button></article>
+<article class="cadre-prestation pack-6"><h2>VB – Pack TPE &amp; Petites entreprises</h2><p class="pack-accroche">Allégez votre gestion administrative quotidienne.</p><ul class="prestations-apercu"><li>Gestion administrative quotidienne de l’entreprise.</li><li>Préparation et suivi des devis et factures.</li><li>Gestion administrative des clients et fournisseurs.</li><li>Création et mise à jour des dossiers du personnel.</li></ul><ul class="pack-suite" hidden id="suite-6"><li>Collecte et transmission des éléments variables de paie.</li><li>Gestion et suivi des plannings horaires.</li><li>Suivi administratif des absences et des congés.</li><li>Création de tableaux de bord et de suivi d’activité.</li><li>Suivi des échéances administratives.</li></ul><button aria-controls="suite-6" aria-expanded="false" class="bouton-details" type="button">Découvrir les prestations</button></article>
+<article class="cadre-prestation pack-7"><h2>VB – Pack Professions libérales</h2><p class="pack-accroche">Recentrez-vous sur votre cœur de métier.</p><ul class="prestations-apercu"><li>Gestion des agendas et des rendez-vous.</li><li>Organisation et suivi des dossiers administratifs.</li><li>Gestion des courriers et des e-mails professionnels.</li><li>Préparation et suivi administratif de la facturation.</li></ul><ul class="pack-suite" hidden id="suite-7"><li>Suivi des échéances et des règlements.</li><li>Création et mise à jour de tableaux de suivi.</li><li>Classement et organisation des documents professionnels.</li><li>Suivi administratif des fournisseurs et prestataires.</li></ul><button aria-controls="suite-7" aria-expanded="false" class="bouton-details" type="button">Découvrir les prestations</button></article>
+<article class="cadre-prestation pack-1"><h2>VB – Pack Entrepreneur</h2><p class="pack-accroche">Libérez du temps pour développer votre activité.</p><ul class="prestations-apercu"><li>Création et gestion des dossiers administratifs.</li><li>Préparation des devis et factures.</li><li>Suivi administratif des clients et fournisseurs.</li><li>Gestion des agendas professionnels, planification des rendez-vous et suivi des échéances administratives.</li></ul><ul class="pack-suite" hidden="" id="suite-1"><li>Création de tableaux de suivi.</li><li>Suivi des échéances et règlements.</li><li>Classement et transmission des pièces justificatives au comptable.</li></ul><button aria-controls="suite-1" aria-expanded="false" class="bouton-details" type="button">Découvrir les prestations</button></article>
+<article class="cadre-prestation pack-2"><h2>VB – Pack PME &amp; Grandes entreprises</h2><p class="pack-accroche">Un renfort administratif et opérationnel pour vos équipes.</p><ul class="prestations-apercu"><li>Gestion administrative et RH.</li><li>Gestion des candidatures et conduite des entretiens de recrutement.</li><li>Suivi des commandes et des approvisionnements.</li><li>Élaboration et mise à jour des plannings horaires du personnel en fonction des besoins opérationnels.</li></ul><ul class="pack-suite" hidden="" id="suite-2"><li>Gestion et mise à jour des dossiers du personnel.</li><li>Collecte, saisie et transmission des éléments variables de paie au service compétent.</li><li>Saisie et suivi des absences et congés dans votre SIRH.</li><li>Planification, saisie et suivi des visites médicales dans votre SIRH.</li><li>Saisie et contrôle des relevés d’heures.</li><li>Ajustement des plannings selon les absences, congés et imprévus.</li><li>Suivi administratif des effectifs et des besoins en personnel.</li><li>Organisation et suivi des formations obligatoires.</li><li>Suivi des livraisons et des retards.</li><li>Demande de devis fournisseurs et création de tableaux comparatifs des offres reçues.</li></ul><button aria-controls="suite-2" aria-expanded="false" class="bouton-details" type="button">Découvrir les prestations</button></article>
+<article class="cadre-prestation pack-3"><h2>VB – Sur mesure</h2><p class="pack-accroche">Votre activité est unique, votre accompagnement aussi.</p><ul class="prestations-apercu"><li>Sélection des prestations selon vos besoins.</li><li>Combinaison des missions des différents packs.</li><li>Accompagnement ponctuel ou régulier.</li><li>Volume horaire adapté à votre activité.</li></ul><ul class="pack-suite" hidden="" id="suite-3"><li>Définition ensemble de vos priorités.</li><li>Choix de la fréquence des interventions.</li><li>Accompagnement personnalisé sur devis.</li></ul><button aria-controls="suite-3" aria-expanded="false" class="bouton-details" type="button">Découvrir les prestations</button></article>
+</section><p class="pack-fin">Toutes nos prestations peuvent être combinées et adaptées à vos besoins, avec ou sans abonnement.<br/>Les missions sont réalisées dans les limites des activités autorisées, des habilitations et des obligations de confidentialité applicables.<br/><em>Vos besoins, ma présence.</em></p></main>
 <footer class="footer-prestations">
 <div class="coordonnees-prestations">
 <span>VB - Assistance administrative</span><span>·</span><span>Bornel (60540)</span><span>·</span><span>06 11 56 55 47</span><span>·</span><span>gestion.admin.vbge@gmail.com</span>
 </div>
 <div class="liens-legaux">
-    <a href="faq.html">FAQ</a>
-    <span>·</span>
-    <a href="mentions-legales.html">Mentions légales</a>
-    <span>·</span>
-    <a href="rgpd.html">RGPD</a>
-    <span>·</span>
-    <a href="cookies.html">Cookies</a>
-    <span>·</span>
-    <a href="cgv.html">CGV</a>
+<a href="faq.html">FAQ</a>
+<span>·</span>
+<a href="mentions-legales.html">Mentions légales</a>
+<span>·</span>
+<a href="rgpd.html">RGPD</a>
+<span>·</span>
+<a href="cookies.html">Cookies</a>
+<span>·</span>
+<a href="cgv.html">CGV</a>
 </div>
 </footer>
-<dialog id="fenetre-prestations" aria-labelledby="titre-dialogue">
-    <button type="button" id="fermer-dialogue" aria-label="Fermer la fenêtre">×</button>
-    <div id="contenu-dialogue"></div>
-</dialog>
-<script>
-    const fenetre = document.getElementById('fenetre-prestations');
-    const contenu = document.getElementById('contenu-dialogue');
-    let dernierBouton = null;
-    document.querySelectorAll('.bouton-details').forEach((bouton) => {
-        bouton.addEventListener('click', () => {
-            dernierBouton = bouton;
-            contenu.replaceChildren(document.getElementById(bouton.dataset.details).content.cloneNode(true));
-            fenetre.showModal();
-        });
-    });
-    document.getElementById('fermer-dialogue').addEventListener('click', () => fenetre.close());
-    fenetre.addEventListener('close', () => dernierBouton?.focus());
-    fenetre.addEventListener('click', (event) => { if (event.target === fenetre) fenetre.close(); });
-</script>
-</body>
+
+
+<script>document.querySelectorAll('.bouton-details').forEach(button => {
+  button.addEventListener('click', () => {
+    const suite = document.getElementById(button.getAttribute('aria-controls'));
+    suite.hidden = !suite.hidden;
+    button.setAttribute('aria-expanded', String(!suite.hidden));
+    button.textContent = suite.hidden ? 'Découvrir les prestations' : 'Réduire les prestations';
+  });
+});</script></body>
 </html>

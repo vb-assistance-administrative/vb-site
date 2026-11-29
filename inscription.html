@@ -3,169 +3,522 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inscription - VB Assistance administrative</title>
+  <title>Demande de contact - VB Assistance administrative</title>
   <link rel="stylesheet" href="css/style.css">
+
   <style>
-    .page-inscription { max-width: 1000px; margin: 0 auto; padding: 45px 22px 75px; }
-    .page-inscription h1 { font-family: Georgia,serif; color: #9B783D; text-align: center; font-size: 36px; margin: 0 0 12px; }
-    .intro-inscription { text-align: center; margin: 0 0 30px; }
-    .bloc-inscription { background: #FFF9F0; border: 1px solid #B89A62; border-radius: 20px; padding: 25px; margin-bottom: 22px; }
-    .bloc-inscription h2 { font-family: Georgia,serif; color: #9B783D; font-size: 23px; margin: 0 0 18px; }
-    .resume-inscription { line-height: 1.9; }
-    .champs-inscription { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
-    .champ-inscription { display: flex; flex-direction: column; gap: 6px; }
-    .champ-inscription label { font-weight: bold; font-size: 14px; }
-    .champ-inscription input, .champ-inscription textarea { width: 100%; padding: 12px; border: 1px solid #B89A62; border-radius: 9px; font: inherit; background: white; color: #222; }
-    .champ-inscription textarea { min-height: 80px; resize: vertical; }
-    .largeur-complete { grid-column: 1 / -1; }
-    .bouton-inscription { display: block; margin: 20px auto 0; border: 0; border-radius: 30px; background: #B89A62; color: #222; font-weight: bold; font-size: 16px; padding: 15px 28px; cursor: pointer; }
-    .bouton-inscription:hover { background: #D4B77C; }
-    .note-inscription { text-align: center; font-size: 13px; color: #555; margin-top: 16px; }
-    @media(max-width:650px) { .champs-inscription { grid-template-columns: 1fr; } .page-inscription h1 { font-size: 29px; } .bloc-inscription { padding: 18px; } }
+    .page-inscription {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 45px 22px 75px;
+    }
+
+    .page-inscription h1 {
+      font-family: Georgia, serif;
+      color: #9B783D;
+      text-align: center;
+      font-size: 36px;
+      margin: 0 0 12px;
+    }
+
+    .intro-inscription {
+      text-align: center;
+      margin: 0 0 30px;
+    }
+
+    .bloc-inscription {
+      background: #FFF9F0;
+      border: 1px solid #B89A62;
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .bloc-inscription h2 {
+      font-family: Georgia, serif;
+      color: #9B783D;
+      font-size: 23px;
+      margin: 0 0 18px;
+    }
+
+    .champs-inscription {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .champ-inscription {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .champ-inscription label {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .champ-inscription input,
+    .champ-inscription textarea,
+    .champ-inscription select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #B89A62;
+      border-radius: 9px;
+      font: inherit;
+      background: white;
+      color: #222;
+      box-sizing: border-box;
+    }
+
+    .champ-inscription textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .largeur-complete {
+      grid-column: 1 / -1;
+    }
+
+    .bouton-inscription {
+      display: block;
+      margin: 20px auto 0;
+      border: 0;
+      border-radius: 30px;
+      background: #B89A62;
+      color: #222;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 15px 28px;
+      cursor: pointer;
+    }
+
+    .bouton-inscription:hover {
+      background: #D4B77C;
+    }
+
+    .bouton-inscription:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .note-inscription {
+      text-align: center;
+      font-size: 13px;
+      color: #555;
+      margin-top: 16px;
+    }
+
+    @media(max-width:650px) {
+      .champs-inscription {
+        grid-template-columns: 1fr;
+      }
+
+      .page-inscription h1 {
+        font-size: 29px;
+      }
+
+      .bloc-inscription {
+        padding: 18px;
+      }
+    }
+  footer.footer-contact {
+    background: #222;
+    color: white;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 16px 20px 13px;
+    text-align: center;
+    box-sizing: border-box;
+    position: static;
+}
+/* COORDONNÉES SUR UNE LIGNE */
+.coordonnees-contact {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    font-size: 13px;
+    margin-bottom: 13px;
+    color: white;
+}
+.coordonnees-contact a {
+    color: white;
+    text-decoration: none;
+}
+.coordonnees-contact a:hover {
+    color: #c79a54;
+}
+/* BARRE DES MENTIONS LÉGALES */
+.footer-contact .liens-legaux {
+    border-top: 1px solid #c79a54;
+    padding-top: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #c79a54;
+    font-size: 13px;
+}
+.footer-contact .liens-legaux a {
+    color: #c79a54;
+    text-decoration: none;
+}
+.footer-contact .liens-legaux a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 750px) {
+  .coordonnees-contact, .footer-contact .liens-legaux { font-size: 12px; gap: 7px; }
+}
+
   </style>
 </head>
+
 <body>
+
   <header>
-    <img src="logo-vb-soleil-recadre.png" alt="Logo VB" class="logo-vb" style="width:165px;height:auto;position:absolute;top:-10px;left:20px;">
+    <img src="logo-vb-soleil-recadre.png"
+         alt="Logo VB"
+         class="logo-vb"
+         style="width:165px;height:auto;position:absolute;top:-10px;left:20px;">
+
     <p>Assistance administrative</p>
+
     <nav>
       <a href="index.html">Accueil</a>
       <a href="apropos.html">À propos</a>
       <a href="pourquoi.html">Pourquoi ?</a>
       <a href="prestations.html">Prestations</a>
       <a href="abonnements.html">Abonnements</a>
-      <a href="reservation.html">Réservation</a>
+      <a href="reservation.html">Mes disponibilités</a>
       <a href="zone-intervention.html">Zone d'intervention</a>
       <a href="contact.html">Contact</a>
     </nav>
   </header>
+
   <main class="page-inscription">
-    <h1>Votre inscription</h1>
-    <p class="intro-inscription">Complétez vos informations pour préparer votre contrat d'abonnement.</p>
-    <section class="bloc-inscription" style="text-align:left;margin-bottom:22px;">
-      <h2>Votre choix</h2>
-      <div class="resume-inscription">
-        <div><strong>Abonnement :</strong> <span id="formuleAffichee">Non renseigné</span></div>
-        <div><strong>Créneau :</strong> <span id="creneauAffiche">Non renseigné</span></div>
-      </div>
-    </section>
+
+    <h1>Votre demande de contact</h1>
+
+    <p class="intro-inscription">
+      Complétez ce formulaire pour toute demande de renseignements,
+      de devis ou d'accompagnement administratif.
+    </p>
+
     <form id="formulaireInscription">
-      <section class="bloc-inscription" style="text-align:left;margin-bottom:22px;">
+
+      <section class="bloc-inscription">
         <h2>Vos coordonnées</h2>
+
         <div class="champs-inscription">
-          <div class="champ-inscription"><label for="prenom">Prénom *</label><input id="prenom" name="prenom" autocomplete="given-name" required></div>
-          <div class="champ-inscription"><label for="nom">Nom *</label><input id="nom" name="nom" autocomplete="family-name" required></div>
-          <div class="champ-inscription"><label for="email">Adresse e-mail professionnelle *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-          <div class="champ-inscription"><label for="telephone">Téléphone *</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" required></div>
+
+          <div class="champ-inscription">
+            <label for="prenom">Prénom *</label>
+            <input id="prenom" name="prenom"
+                   autocomplete="given-name"
+                   minlength="2" maxlength="75" required>
+          </div>
+
+          <div class="champ-inscription">
+            <label for="nom">Nom *</label>
+            <input id="nom" name="nom"
+                   autocomplete="family-name"
+                   maxlength="74" required>
+          </div>
+
+          <div class="champ-inscription">
+            <label for="email">Adresse e-mail *</label>
+            <input id="email" name="email"
+                   type="email" autocomplete="email"
+                   maxlength="254" required>
+          </div>
+
+          <div class="champ-inscription">
+            <label for="telephone">Téléphone *</label>
+            <input id="telephone" name="telephone"
+                   type="tel" autocomplete="tel"
+                   minlength="8" maxlength="25" required>
+          </div>
+
         </div>
       </section>
-      <section class="bloc-inscription" style="text-align:left;margin-bottom:22px;">
+
+      <section class="bloc-inscription">
         <h2>Votre entreprise</h2>
+
         <div class="champs-inscription">
-          <div class="champ-inscription largeur-complete"><label for="entreprise">Nom de l'entreprise *</label><input id="entreprise" name="entreprise" autocomplete="organization" required></div>
-          <div class="champ-inscription"><label for="siret">Numéro SIRET (14 chiffres) *</label><input id="siret" name="siret" inputmode="numeric" pattern="[0-9]{14}" maxlength="14" title="Saisissez les 14 chiffres du SIRET" required></div>
-          <div class="champ-inscription"><label for="adresse">Adresse professionnelle *</label><input id="adresse" name="adresse" autocomplete="street-address" required></div>
-          <div class="champ-inscription"><label for="codepostal">Code postal *</label><input id="codepostal" name="codepostal" autocomplete="postal-code" required></div>
-          <div class="champ-inscription"><label for="ville">Ville *</label><input id="ville" name="ville" autocomplete="address-level2" required></div>
-          <div class="champ-inscription largeur-complete"><label for="precisions">Précisions éventuelles (facultatif)</label><textarea id="precisions" name="precisions"></textarea></div>
+
+          <div class="champ-inscription largeur-complete">
+            <label for="entreprise">Nom de l'entreprise *</label>
+            <input id="entreprise" name="entreprise"
+                   autocomplete="organization"
+                   maxlength="150" required>
+          </div>
+
+          <div class="champ-inscription">
+            <label for="siret">Numéro SIRET (facultatif)</label>
+            <input id="siret" name="siret"
+                   inputmode="numeric"
+                   pattern="[0-9]{14}"
+                   maxlength="14"
+                   title="Saisissez les 14 chiffres du SIRET">
+          </div>
+
+          <div class="champ-inscription">
+            <label for="adresse">Adresse professionnelle</label>
+            <input id="adresse" name="adresse"
+                   autocomplete="street-address"
+                   maxlength="250">
+          </div>
+
+          <div class="champ-inscription">
+            <label for="codepostal">Code postal</label>
+            <input id="codepostal" name="codepostal"
+                   autocomplete="postal-code"
+                   maxlength="15">
+          </div>
+
+          <div class="champ-inscription">
+            <label for="ville">Ville</label>
+            <input id="ville" name="ville"
+                   autocomplete="address-level2"
+                   maxlength="100">
+          </div>
+
         </div>
       </section>
-      <div style="max-width:750px; margin:20px auto 10px; text-align:left; font-size:14px; line-height:1.6;">
-  <label for="lecture-rgpd" style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
-    <input
-      type="checkbox"
-      id="lecture-rgpd"
-      name="lecture_rgpd"
-      required
-      style="margin-top:5px; flex-shrink:0;"
-    >
-    <span>
-      J'ai pris connaissance de la
-      <a href="rgpd.html" target="_blank" rel="noopener noreferrer">
-        politique de confidentialité
-      </a>
-      concernant l'utilisation de mes données personnelles.
-    </span>
-  </label>
-</div>
 
-<button class="bouton-inscription" type="submit">Continuer vers mon contrat</button>
+      <section class="bloc-inscription">
+        <h2>Votre demande</h2>
+
+        <div class="champs-inscription">
+
+          <div class="champ-inscription">
+            <label for="formule">Formule souhaitée *</label>
+
+            <select id="formule" name="formule" required>
+              <option value="À définir">À définir ensemble</option>
+              <option value="Sur mesure">Sur mesure - Sur devis</option>
+              <option value="VB Ponctuel">VB Ponctuel - 42 €/h</option>
+              <option value="VB Initial">VB Initial - 40 €/h - 3 mois</option>
+              <option value="VB Évolution">VB Évolution - 39 €/h - 6 mois</option>
+              <option value="VB Partenaire">VB Partenaire - 38 €/h - 12 mois</option>
+            </select>
+          </div>
+
+          <div class="champ-inscription">
+            <label for="mode">Mode d'intervention</label>
+
+            <select id="mode" name="mode">
+              <option value="À définir">À définir ensemble</option>
+              <option value="Présentiel">Présentiel</option>
+              <option value="Distanciel">Distanciel</option>
+              <option value="Présentiel et distanciel">
+                Présentiel et distanciel
+              </option>
+            </select>
+          </div>
+
+          <div class="champ-inscription">
+            <label for="volume">Volume horaire souhaité</label>
+            <input id="volume" name="volume"
+                   maxlength="150"
+                   placeholder="Ex. : 4 heures par semaine">
+          </div>
+
+          <div class="champ-inscription">
+            <label for="disponibilites">Disponibilités souhaitées</label>
+            <input id="disponibilites" name="disponibilites"
+                   maxlength="150"
+                   placeholder="Ex. : lundi matin">
+          </div>
+
+          <div class="champ-inscription largeur-complete">
+            <label for="precisions">Description de vos besoins *</label>
+            <textarea id="precisions" name="precisions"
+                      maxlength="1500" required
+                      placeholder="Décrivez les missions pour lesquelles vous souhaitez être accompagné..."></textarea>
+          </div>
+
+        </div>
+      </section>
+
+      <div style="max-width:750px;margin:20px auto 10px;text-align:left;font-size:14px;line-height:1.6;">
+
+        <label for="lecture-rgpd"
+               style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+
+          <input type="checkbox"
+                 id="lecture-rgpd"
+                 name="lecture_rgpd"
+                 required
+                 style="margin-top:5px;flex-shrink:0;">
+
+          <span>
+            J'ai pris connaissance de la
+            <a href="rgpd.html"
+               target="_blank"
+               rel="noopener noreferrer">
+              politique de confidentialité
+            </a>
+            concernant l'utilisation de mes données personnelles.
+          </span>
+
+        </label>
+
+      </div>
+
+      <button class="bouton-inscription" type="submit">
+        Envoyer ma demande
+      </button>
+
+      <p id="messageFormulaire"
+         class="note-inscription"
+         role="status"
+         aria-live="polite"></p>
+
       <p class="note-inscription">
-  * Champs obligatoires. Les informations saisies sont
-  utilisées pour traiter votre demande d'abonnement.
-  L'envoi du formulaire ne vaut pas confirmation
-  définitive de votre réservation.
-</p>
+        * Champs obligatoires.
+        Les informations saisies sont utilisées pour traiter votre demande.
+        Cette demande est sans engagement et ne vaut pas confirmation
+        de réservation.
+      </p>
+
     </form>
+
   </main>
+
+<footer class="footer-contact">
+    <div class="coordonnees-contact">
+        <span>VB - Assistance administrative</span>
+        <span>·</span>
+        <span>Bornel (60540)</span>
+        <span>·</span>
+        <a href="tel:+33611565547">
+            06 11 56 55 47
+        </a>
+        <span>·</span>
+        <a href="mailto:gestion.admin.vbge@gmail.com">
+            gestion.admin.vbge@gmail.com
+        </a>
+    </div>
+    <!-- BARRE DES MENTIONS LÉGALES -->
+    <div class="liens-legaux">
+    <a href="faq.html">FAQ</a>
+    <span>·</span>
+    <a href="mentions-legales.html">Mentions légales</a>
+    <span>·</span>
+    <a href="rgpd.html">RGPD</a>
+    <span>·</span>
+    <a href="cookies.html">Cookies</a>
+    <span>·</span>
+    <a href="cgv.html">CGV</a>
+</div>
+</footer>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="supabase-config.js"></script>
+
+  <script src="supabase-config.js"></script>
+
   <script>
-    const parametres = new URLSearchParams(window.location.search);
-    const formules = {
-      'VB Initial': 'VB Initial — 420 € / mois, 3 mois',
-      'VB Evolution': 'VB Évolution — 400 € / mois, 6 mois',
-      'VB Évolution': 'VB Évolution — 400 € / mois, 6 mois',
-      'VB Partenaire': 'VB Partenaire — 380 € / mois, 12 mois'
-    };
-    const formule = parametres.get('formule');
-    document.getElementById('formuleAffichee').textContent = formules[formule] || 'Non renseigné';
-    const jour = parametres.get('jour');
-    const horaire = parametres.get('horaire');
-    document.getElementById('creneauAffiche').textContent = jour && horaire ? jour + ' de ' + horaire.replace(' - ', ' à ') : 'Non renseigné';
-    document.getElementById('formulaireInscription').addEventListener('submit', async function(e) {
-  e.preventDefault();
 
-  if (!formules[formule] || !jour || !horaire) {
-    alert("Veuillez d'abord choisir une formule et un créneau.");
-    return;
-  }
+    const formulaire = document.getElementById('formulaireInscription');
 
-  const durees = {
-    'VB Initial': 3,
-    'VB Evolution': 6,
-    'VB Évolution': 6,
-    'VB Partenaire': 12
-  };
+    const messageFormulaire =
+      document.getElementById('messageFormulaire');
 
-  const prenom = document.getElementById('prenom').value.trim();
-  const nom = document.getElementById('nom').value.trim();
-  const bouton = this.querySelector('button[type="submit"]');
+    function valeur(id) {
+      return document.getElementById(id).value.trim();
+    }
 
-  bouton.disabled = true;
-  bouton.textContent = 'Envoi en cours...';
+    formulaire.addEventListener('submit', async function(e) {
 
-  try {
-    const clientSupabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      e.preventDefault();
 
-    const { error } = await clientSupabase.rpc('creer_demande_reservation', {
-  p_nom_client: prenom + ' ' + nom,
-  p_formule: formule,
-  p_jour: jour,
-  p_horaire: horaire,
-  p_duree_mois: durees[formule],
-  p_prenom: prenom,
-  p_email: document.getElementById('email').value.trim(),
-  p_telephone: document.getElementById('telephone').value.trim(),
-  p_entreprise: document.getElementById('entreprise').value.trim(),
-  p_siret: document.getElementById('siret').value.trim(),
-  p_adresse: document.getElementById('adresse').value.trim(),
-  p_codepostal: document.getElementById('codepostal').value.trim(),
-  p_ville: document.getElementById('ville').value.trim(),
-  p_precisions: document.getElementById('precisions').value.trim()
-});
+      const bouton = this.querySelector('button[type="submit"]');
 
-    if (error) throw error;
+      const precisions =
+        "Mode d'intervention : " + valeur('mode') + "\n" +
+        "Volume horaire souhaité : " +
+        (valeur('volume') || "À définir") + "\n" +
+        "Disponibilités souhaitées : " +
+        (valeur('disponibilites') || "À définir") + "\n\n" +
+        "Description des besoins :\n" + valeur('precisions');
 
-    alert("Votre demande a été enregistrée. Elle reste en attente de validation.");
-  } catch (erreur) {
-    console.error("Erreur de réservation :", erreur);
-    alert("Impossible d'enregistrer la demande pour le moment.");
-  } finally {
-    bouton.disabled = false;
-    bouton.textContent = 'Continuer vers mon contrat';
-  }
-});
+      if (precisions.length > 2000) {
+        messageFormulaire.textContent =
+          "Votre message est trop long. Merci de le raccourcir.";
+        return;
+      }
+
+      bouton.disabled = true;
+      bouton.textContent = 'Envoi en cours...';
+
+      messageFormulaire.textContent = '';
+
+      try {
+
+        const clientSupabase =
+          supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const { error } = await clientSupabase.rpc(
+          'creer_demande_reservation',
+          {
+            p_nom_client: valeur('prenom') + ' ' + valeur('nom'),
+            p_formule: valeur('formule'),
+            p_jour: null,
+            p_horaire: null,
+            p_duree_mois: null,
+            p_prenom: valeur('prenom'),
+            p_email: valeur('email'),
+            p_telephone: valeur('telephone'),
+            p_entreprise: valeur('entreprise'),
+            p_siret: valeur('siret') || null,
+            p_adresse: valeur('adresse') || null,
+            p_codepostal: valeur('codepostal') || null,
+            p_ville: valeur('ville') || null,
+            p_precisions: precisions
+          }
+        );
+
+        if (error) throw error;
+
+        formulaire.reset();
+
+        messageFormulaire.style.color = '#387344';
+
+        messageFormulaire.textContent =
+          "Votre demande a bien été enregistrée. " +
+          "Je vous remercie de votre intérêt et prendrai " +
+          "contact avec vous dans les meilleurs délais.";
+
+      } catch (erreur) {
+
+        console.error("Erreur de contact :", erreur);
+
+        messageFormulaire.style.color = '#a83232';
+
+        messageFormulaire.textContent =
+          "Impossible d'enregistrer votre demande pour le moment. " +
+          "Merci de réessayer ou de me contacter directement par e-mail.";
+
+      } finally {
+
+        bouton.disabled = false;
+        bouton.textContent = 'Envoyer ma demande';
+
+      }
+
+    });
+
   </script>
+
 </body>
 </html>

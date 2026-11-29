@@ -1,119 +1,112 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abonnements - VB Assistance administrative</title>
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        /* Réglages uniquement pour la page Abonnements */
-        body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; margin: 0; }
-        body > header { flex-shrink: 0; }
-        body > main.page-abonnements { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
-        body > footer.footer-abonnements { margin-top: auto; flex-shrink: 0; width: 100%; box-sizing: border-box; background: #222222; color: #FFFFFF; text-align: center; padding: 6px 10px; }
-        .coordonnees-abonnements { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 5px 10px; font-size: 12px; line-height: 1.4; }
-        .footer-abonnements .liens-legaux { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin: 5px 0 0; padding: 5px 0 0; border-top: 1px solid #B89A62; font-size: 12px; line-height: 1.4; }
-        .footer-abonnements .liens-legaux a, .footer-abonnements .liens-legaux span { color: #C8A059; }
-        .footer-abonnements .liens-legaux a { text-decoration: none; font-weight: bold; }
-        .footer-abonnements .liens-legaux a:hover { text-decoration: underline; }
-        @media (min-width: 1100px) {
-            .page-abonnements { padding-top: 15px; padding-bottom: 5px; }
-            .page-abonnements h1 { margin-bottom: 5px; }
-            .page-abonnements .intro-abonnements { margin-bottom: 15px; }
-            .page-abonnements .carte-abonnement { padding-top: 18px; padding-bottom: 18px; }
-            .page-abonnements .carte-abonnement h2 { margin-bottom: 5px; }
-            .page-abonnements .duree-abonnement { margin-bottom: 8px; }
-            .page-abonnements .prix-abonnement { margin-bottom: 12px; }
-            .page-abonnements .carte-abonnement li { margin-bottom: 7px; line-height: 1.4; }
-            .page-abonnements .carte-abonnement ul { margin-bottom: 12px; }
-            .page-abonnements .note-abonnements { margin-top: 8px; margin-bottom: 0; }
-        }
-        @media (max-width: 1099px) { .page-abonnements { padding-bottom: 20px; } }
-    </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tarifs et abonnements - VB Assistance administrative</title>
+<link href="css/style.css" rel="stylesheet"/>
+<style>
+body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; margin:0; }
+body > header { flex-shrink:0; }
+body > main.page-abonnements { flex:1 0 auto; width:100%; max-width:1800px; margin:0 auto; box-sizing:border-box; padding:18px 24px 24px; }
+.page-abonnements h1 { text-align:center; color:#9b783d; margin:0 0 8px; font:bold 32px Georgia,serif; }
+.page-abonnements .intro-abonnements { text-align:center; margin:0 auto 18px; font:italic 17px/1.5 Georgia,serif; }
+.page-abonnements .grille-abonnements { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; align-items:stretch; margin:0; }
+.page-abonnements .carte-abonnement { display:flex; flex-direction:column; min-width:0; box-sizing:border-box; width:auto; max-width:none; margin:0; padding:20px; border:1px solid #b89a62; border-radius:18px; background:#fffaf2 !important; color:#222; box-shadow:0 4px 12px rgba(0,0,0,.07); text-align:center; }
+.page-abonnements .carte-abonnement h2 { color:#9b783d; font:bold 23px Georgia,serif; margin:0 0 8px; }
+.page-abonnements .duree-abonnement { margin:0 0 10px; font:bold 14px Arial,sans-serif; }
+.page-abonnements .prix-abonnement { margin:0 0 12px; font:bold 30px Georgia,serif; color:#222; }
+.page-abonnements .prix-abonnement span { font-size:15px; }
+.page-abonnements .carte-abonnement ul { text-align:left; padding-left:19px; margin:0 0 16px; }
+.page-abonnements .carte-abonnement li { color:#222; font:600 14px/1.45 Arial,sans-serif; margin-bottom:9px; }
+.page-abonnements .carte-abonnement li::marker { color:#b89a62; }
+.page-abonnements .bouton-abonnement { display:block; box-sizing:border-box; width:100%; margin-top:auto; padding:11px 15px; background:#b89a62; border:1px solid #a8874d; border-radius:24px; color:#222; font:bold 14px Arial,sans-serif; text-decoration:none; text-align:center; }
+.page-abonnements .bouton-abonnement:hover,.page-abonnements .bouton-abonnement:focus-visible { background:#d7bd8b; }
+.page-abonnements .carte-sur-mesure { border:2px solid #b89a62; margin:0 auto 18px; padding:18px 24px; }
+.page-abonnements .carte-sur-mesure ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 32px; max-width:1000px; margin:0 auto 12px; }
+.page-abonnements .carte-sur-mesure .bouton-abonnement { width:auto; min-width:220px; align-self:center; }
+.page-abonnements .note-abonnements { margin:14px auto 0; font:14px/1.5 Arial,sans-serif; color:#222; text-align:center; }
+body > footer.footer-abonnements { margin-top:auto; flex-shrink:0; width:100%; box-sizing:border-box; background:#222; color:#fff; text-align:center; padding:6px 10px; }
+.coordonnees-abonnements { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:5px 10px; font-size:12px; line-height:1.4; }
+.footer-abonnements .liens-legaux { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; margin:5px 0 0; padding:5px 0 0; border-top:1px solid #b89a62; font-size:12px; line-height:1.4; }
+.footer-abonnements .liens-legaux a,.footer-abonnements .liens-legaux span { color:#c8a059; }
+.footer-abonnements .liens-legaux a { text-decoration:none; font-weight:bold; }
+.footer-abonnements .liens-legaux a:hover { text-decoration:underline; }
+@media(max-width:1099px){ .page-abonnements .grille-abonnements { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px){ body > main.page-abonnements { padding:20px 15px; } .page-abonnements .grille-abonnements,.page-abonnements .carte-sur-mesure ul { grid-template-columns:1fr; } .page-abonnements h1 { font-size:26px; } }
+
+/* Présentation compacte du sur-mesure et des modalités */
+.page-abonnements .carte-sur-mesure { display:grid; grid-template-columns:minmax(240px, 1fr) minmax(0, 2.7fr); align-items:center; gap:24px; padding:14px 24px; margin-bottom:16px; }
+.page-abonnements .sur-mesure-intro { border-right:1px solid #b89a62; padding-right:24px; }
+.page-abonnements .carte-sur-mesure ul { width:100%; box-sizing:border-box; max-width:none; margin:0; gap:6px 24px; }
+.page-abonnements .carte-sur-mesure li { margin:0; }
+.page-abonnements .carte-sur-mesure .bouton-abonnement { min-width:0; width:100%; max-width:240px; margin:0 auto; }
+.page-abonnements .modalites-vb { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:16px; margin:50px 0 0; }
+.page-abonnements .modalites-vb article { background:#fffaf2; border:1px solid #b89a62; border-left:4px solid #b89a62; border-radius:12px; padding:14px 18px; min-width:0; }
+.page-abonnements .modalites-vb h2 { color:#9b783d; font:bold 20px Georgia,serif; margin:0 0 8px; text-align:left; }
+.page-abonnements .modalites-vb .note-abonnements { max-width:none; margin:0; text-align:left; font:14px/1.5 Arial,sans-serif; }
+@media(max-width:900px){ .page-abonnements .carte-sur-mesure,.page-abonnements .modalites-vb { grid-template-columns:1fr; } .page-abonnements .sur-mesure-intro { border-right:0; border-bottom:1px solid #b89a62; padding:0 0 14px; } }
+@media(max-width:650px){ .page-abonnements .carte-sur-mesure ul { grid-template-columns:1fr; } }
+
+/* Cinq offres alignées, modalités inchangées */
+.page-abonnements .grille-abonnements { grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+.page-abonnements .carte-abonnement { padding:18px 15px; }
+.page-abonnements .carte-sur-mesure { display:flex; margin:0; padding:18px 15px; align-items:stretch; gap:0; }
+.page-abonnements .carte-sur-mesure ul { display:block; width:auto; margin:0 0 16px; padding-left:19px; }
+.page-abonnements .carte-sur-mesure li { margin-bottom:9px; }
+.page-abonnements .carte-sur-mesure .bouton-abonnement { width:100%; max-width:none; margin:auto 0 0; }
+@media(max-width:1350px){ .page-abonnements .grille-abonnements { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:1000px){ .page-abonnements .grille-abonnements { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px){ .page-abonnements .grille-abonnements { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
-    <header>
-        <img src="logo-vb-soleil-recadre.png" alt="Logo VB" class="logo-vb" style="width: 165px; height: auto; position: absolute; top: -10px; left: 20px;">
-        <p>Assistance administrative</p>
-        <nav>
-            <a href="index.html">Accueil</a>
-            <a href="apropos.html">À propos</a>
-            <a href="prestations.html">Prestations</a>
-            <a href="abonnements.html">Abonnements</a>
-            <a href="reservation.html">Réservation</a>
-            <a href="zone-intervention.html">Zone d'intervention</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
-    <main class="page-abonnements">
-        <h1>Choisissez votre formule</h1>
-        <p class="intro-abonnements">Une assistance administrative adaptée à vos besoins, avec un accompagnement régulier et un tarif mensuel clair.</p>
-        <div class="grille-abonnements">
-            <!-- VB INITIAL -->
-            <article class="carte-abonnement">
-                <h2>VB Initial</h2>
-                <p class="duree-abonnement">Engagement de 3 mois</p>
-                <p class="prix-abonnement">420 € <span>/ mois</span></p>
-                <ul>
-                    <li>10 heures d'assistance administrative par mois</li>
-                    <li>4 séances de 2 h 30, à raison d'une séance par semaine</li>
-                    <li>Jour et créneau horaire fixes choisis lors de la réservation</li>
-                    <li>Suivi des dossiers et réponses à vos questions par téléphone ou Microsoft Teams, pendant mes horaires de disponibilité, sans supplément</li>
-                    <li>Accompagnement en distanciel ou en présentiel selon la distance kilométrique</li>
-                </ul>
-                <a class="bouton-abonnement" href="reservation.html?formule=VB%20Initial">Choisir cette offre</a>
-            </article>
-            <!-- VB ÉVOLUTION -->
-            <article class="carte-abonnement abonnement-evolution">
-                <h2>VB Évolution</h2>
-                <p class="duree-abonnement">Engagement de 6 mois</p>
-                <p class="prix-abonnement">400 € <span>/ mois</span></p>
-                <ul>
-                    <li>10 heures d'assistance administrative par mois</li>
-                    <li>4 séances de 2 h 30, à raison d'une séance par semaine</li>
-                    <li>Jour et créneau horaire fixes choisis lors de la réservation</li>
-                    <li>Suivi des dossiers et réponses à vos questions par téléphone ou Microsoft Teams, pendant mes horaires de disponibilité, sans supplément</li>
-                    <li>Accompagnement en distanciel ou en présentiel selon la distance kilométrique</li>
-                </ul>
-                <a class="bouton-abonnement" href="reservation.html?formule=VB%20Evolution">Choisir cette offre</a>
-            </article>
-            <!-- VB PARTENAIRE -->
-            <article class="carte-abonnement">
-                <h2>VB Partenaire</h2>
-                <p class="duree-abonnement">Engagement de 12 mois</p>
-                <p class="prix-abonnement">380 € <span>/ mois</span></p>
-                <ul>
-                    <li>10 heures d'assistance administrative par mois</li>
-                    <li>4 séances de 2 h 30, à raison d'une séance par semaine</li>
-                    <li>Jour et créneau horaire fixes choisis lors de la réservation</li>
-                    <li>Suivi des dossiers et réponses à vos questions par téléphone ou Microsoft Teams, pendant mes horaires de disponibilité, sans supplément</li>
-                    <li>Accompagnement en distanciel ou en présentiel selon la distance kilométrique</li>
-                </ul>
-                <a class="bouton-abonnement" href="reservation.html?formule=VB%20Partenaire">Choisir cette offre</a>
-            </article>
-            <!-- VB SUR MESURE -->
-            <article class="carte-abonnement">
-                <h2>VB Sur mesure</h2>
-                <p class="duree-abonnement">Un accompagnement personnalisé</p>
-                <p class="prix-abonnement">Sur devis</p>
-                <ul>
-                    <li>Nombre d'heures adapté à vos besoins</li>
-                    <li>Possibilité de prévoir plus ou moins de 10 heures par mois</li>
-                    <li>Missions administratives personnalisées</li>
-                    <li>Accompagnement en distanciel ou en présentiel selon la distance kilométrique</li>
-                    <li>Suivi et échanges par téléphone ou Microsoft Teams selon les modalités du devis</li>
-                    <li>Durée d'engagement à définir ensemble</li>
-                </ul>
-                <a class="bouton-abonnement" href="mailto:gestion.admin.vbge@gmail.com?subject=Demande%20de%20devis%20-%20VB%20Sur%20mesure">Demander un devis</a>
-            </article>
-        </div>
-        <p class="note-abonnements"><strong>Modalités d’intervention :</strong> un accompagnement en présentiel peut être envisagé pour les clients situés à 15 km maximum par trajet routier de notre adresse professionnelle à Bornel, sous réserve de disponibilité et de confirmation préalable. Au-delà de 15 km, les prestations sont réalisées exclusivement à distance.</p>
+<header>
+<img alt="Logo VB" class="logo-vb" src="logo-vb-soleil-recadre.png" style="width:165px;height:auto;position:absolute;top:-10px;left:20px;"/>
+<p>Assistance administrative</p>
+<nav>
+<a href="index.html">Accueil</a>
+<a href="apropos.html">À propos</a>
+<a href="prestations.html">Prestations</a>
+<a href="abonnements.html">Abonnements</a>
+<a href="reservation.html">Mes disponibilités</a>
 
-        <p class="note-abonnements">Les prestations sont définies ensemble selon vos besoins. Pour les formules VB Initial, VB Évolution et VB Partenaire, l'abonnement comprend quatre séances de 2 h 30 par mois, sur le jour et le créneau choisis lors de la réservation, sous réserve de confirmation. Les travaux administratifs sont réalisés uniquement pendant les créneaux réservés. En dehors de ces créneaux, le suivi des dossiers en cours et les réponses aux questions par téléphone ou Microsoft Teams sont inclus, pendant les horaires de disponibilité, sans supplément. Les nouvelles demandes reçues hors créneau sont planifiées lors d’une séance prévue ; aucune intervention immédiate ne peut être exigée. Les modalités de report et d’absence sont précisées au contrat.</p>
-    </main>
-    <footer class="footer-abonnements">
-        <div class="coordonnees-abonnements"><span>VB - Assistance administrative</span><span>·</span><span>Bornel (60540)</span><span>·</span><span>06 11 56 55 47</span><span>·</span><span>gestion.admin.vbge@gmail.com</span></div>
-        <div class="liens-legaux"><a href="faq.html">FAQ</a><span>·</span><a href="mentions-legales.html">Mentions légales</a><span>·</span><a href="rgpd.html">RGPD</a><span>·</span><a href="cookies.html">Cookies</a><span>·</span><a href="cgv.html">CGV</a></div>
-    </footer>
+<a href="zone-intervention.html">Zone d'intervention</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+<main class="page-abonnements">
+<h1>Choisissez votre accompagnement</h1>
+<p class="intro-abonnements">Une assistance administrative adaptée à vos besoins, avec ou sans engagement.</p>
+<div class="grille-abonnements">
+<article class="carte-abonnement carte-sur-mesure"><h2>VB Sur mesure</h2><p class="duree-abonnement">Un accompagnement à la hauteur de vos besoins.</p><p class="prix-abonnement">Sur devis</p>
+
+
+
+<ul>
+<li>Renfort administratif ponctuel ou régulier.</li>
+<li>Intervention en demi-journées ou journées complètes.</li>
+<li>Possibilité d'intervenir plusieurs jours par semaine.</li>
+<li>Missions spécifiques ou volumes horaires importants.</li>
+<li>Organisation et fréquence des interventions définies ensemble.</li>
+<li>Tarif personnalisé selon les missions, le volume horaire et la durée de l'accompagnement.</li>
+</ul>
+
+<a class="bouton-abonnement" href="mailto:gestion.admin.vbge@gmail.com?subject=Demande%20de%20devis%20-%20VB%20Sur%20mesure">Demander un devis</a>
+</article>
+
+<article class="carte-abonnement"><h2>VB Ponctuel</h2><p class="duree-abonnement">Sans engagement</p><p class="prix-abonnement">42 € <span>/ heure</span></p><ul><li>Prestations adaptées à vos besoins</li><li>Nombre d’heures défini ensemble</li><li>Intervention en présentiel ou à distance</li><li>Intervention occasionnelle, selon vos besoins</li></ul><a class="bouton-abonnement" href="contact.html">Me contacter</a></article>
+<article class="carte-abonnement"><h2>VB Initial</h2><p class="duree-abonnement">Engagement de 3 mois</p><p class="prix-abonnement">40 € <span>/ heure</span></p><ul><li>Prestations adaptées à vos besoins</li><li>Nombre d’heures défini ensemble</li><li>Intervention en présentiel ou à distance</li><li>Accompagnement régulier</li><li>Suivi des dossiers et échanges inclus selon les modalités du contrat</li></ul><a class="bouton-abonnement" href="contact.html">Me contacter</a></article>
+<article class="carte-abonnement"><h2>VB Évolution</h2><p class="duree-abonnement">Engagement de 6 mois</p><p class="prix-abonnement">39 € <span>/ heure</span></p><ul><li>Prestations adaptées à vos besoins</li><li>Nombre d’heures défini ensemble</li><li>Intervention en présentiel ou à distance</li><li>Accompagnement régulier</li><li>Suivi des dossiers et échanges inclus selon les modalités du contrat</li></ul><a class="bouton-abonnement" href="contact.html">Me contacter</a></article>
+<article class="carte-abonnement"><h2>VB Partenaire</h2><p class="duree-abonnement">Engagement de 12 mois</p><p class="prix-abonnement">38 € <span>/ heure</span></p><ul><li>Prestations adaptées à vos besoins</li><li>Nombre d’heures défini ensemble</li><li>Intervention en présentiel ou à distance</li><li>Accompagnement régulier</li><li>Suivi des dossiers et échanges inclus selon les modalités du contrat</li></ul><a class="bouton-abonnement" href="contact.html">Me contacter</a></article>
+</div>
+<section aria-label="Modalités d’intervention" class="modalites-vb"><article><h2>Présentiel ou distanciel</h2><p class="note-abonnements"> un accompagnement en présentiel peut être envisagé pour les clients situés à 15 km maximum par trajet routier de notre adresse professionnelle à Bornel, sous réserve de disponibilité et de confirmation préalable. Au-delà de 15 km, les prestations sont réalisées exclusivement à distance.</p></article><article><h2>Organisation de votre accompagnement</h2><p class="note-abonnements">Les prestations, le volume horaire et les créneaux sont définis ensemble et confirmés par VB. Pour les abonnements VB Initial, VB Évolution et VB Partenaire, les travaux administratifs sont réalisés pendant les créneaux convenus. En dehors de ces créneaux, le suivi des dossiers en cours et les réponses aux questions par téléphone ou Microsoft Teams sont inclus, pendant les horaires de disponibilité, sans supplément. Les nouvelles demandes sont planifiées lors d'une séance prévue ; aucune intervention immédiate ne peut être exigée. Les modalités de report et d'absence sont précisées au contrat.</p></article></section>
+
+</main>
+<footer class="footer-abonnements">
+<div class="coordonnees-abonnements"><span>VB - Assistance administrative</span><span>·</span><span>Bornel (60540)</span><span>·</span><span>06 11 56 55 47</span><span>·</span><span>gestion.admin.vbge@gmail.com</span></div>
+<div class="liens-legaux"><a href="faq.html">FAQ</a><span>·</span><a href="mentions-legales.html">Mentions légales</a><span>·</span><a href="rgpd.html">RGPD</a><span>·</span><a href="cookies.html">Cookies</a><span>·</span><a href="cgv.html">CGV</a></div>
+</footer>
 </body>
 </html>
